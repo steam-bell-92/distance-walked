@@ -1,14 +1,16 @@
-import pandas as pd
 import numpy as np
-import seaborn as sns
 import matplotlib.pyplot as plt
-from sklearn.model_selection import train_test_split, cross_val_score
-from sklearn.linear_model import LinearRegression, ElasticNet
-from sklearn.preprocessing import RobustScaler
 from sklearn.ensemble import RandomForestRegressor
-from sklearn.svm import SVR
+from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, root_mean_squared_error, r2_score
-import joblib
+from sklearn.model_selection import cross_val_score, train_test_split
+from sklearn.preprocessing import RobustScaler
+from sklearn.svm import SVR
+
+import pandas as pd
+
+
+DATA_PATH = "data/raw/Health_dataset.csv"
 
 class HealthActivityAnalyzer:
     def __init__(self):
@@ -61,12 +63,7 @@ class HealthActivityAnalyzer:
         # Note: 0.00074 is the average km per step
         df['Distance_walked(km)'] = df['Daily Steps'] * 0.00074
         
-        # 3. Parse Blood Pressure
-        # 
-
-[Image of systolic vs diastolic blood pressure readings]
-
-        # Splitting "120/80" into two numeric features
+        # 3. Parse Blood Pressure into systolic and diastolic values.
         df['BP_systolic'] = df['Blood Pressure'].apply(lambda x: int(x.split('/')[0]))
         df['BP_diastolic'] = df['Blood Pressure'].apply(lambda x: int(x.split('/')[1]))
         
@@ -185,14 +182,11 @@ if __name__ == "__main__":
     # Initialize
     analyzer = HealthActivityAnalyzer()
     
-    # Load Data (Replace with your actual path)
-    # analyzer.load_data('Health_dataset.csv')
-    
-    # Using dummy data creation for demonstration if file missing
+    # Load data from the configurable repository path.
     try:
-        analyzer.load_data('Health_dataset.csv')
+        analyzer.load_data(DATA_PATH)
     except FileNotFoundError:
-        print("Dataset not found. Please upload 'Health_dataset.csv'")
+        print(f"Dataset not found. Please place it at '{DATA_PATH}'.")
     
     if analyzer.data is not None:
         # Pipeline execution

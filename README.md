@@ -1,68 +1,55 @@
-# 🏃‍♂️ Distance Walked Prediction (Health Data)
+# Distance Walked Prediction
 
-This project uses Machine Learning models to predict the **daily distance walked (in kilometers)** based on health and lifestyle features such as step count, sleep duration, physical activity, and more.
+## Overview
 
-The dataset was sourced from Kaggle and **manually edited** to suit the prediction objective.
+This project predicts daily distance walked in kilometers from health and lifestyle features such as step count, sleep duration, blood pressure, occupation, and BMI category.
 
----
+## Problem Statement
 
-## 🔍 Models Implemented
-1. **Linear Regression**
-2. **Support Vector Regression (SVR)**
-3. **Random Forest Regressor**
+The goal is to estimate walking distance from health-related indicators and compare a small set of regression models on the same prepared feature set.
 
-The models are compared using:
-- R² Score
-- Mean Absolute Error (MAE)
-- Root Mean Squared Error (RMSE)
+## Dataset
 
----
+Source: Kaggle-derived health activity dataset provided in this repository. The original source was not documented in the project files.
 
-## 📊 Visuals Included
-- **Histogram**: Distribution of Distance Walked (km)
-- **Correlation Matrix**: Heatmap of numeric feature relationships
-- **Pairplot**: Pairwise relationships between core health metrics
-- **Scatter Plots**: Actual vs Predicted Distance Walked (for all 3 models)
-- **Bar Plot Comparison**: Model performance comparison (R², MAE, RMSE)
+## Technologies Used
 
----
-
-## 🛠 Tech Stack
 - Python
-- pandas, numpy
+- pandas
+- numpy
+- seaborn
+- matplotlib
 - scikit-learn
-- matplotlib, seaborn
-- Jupyter Notebook
 
----
+## Project Structure
 
-## 📂 File Structure
-```
-Distance_Walked/
-├── Distance.ipynb                   🔹 Main notebook with ML Workflow
-├── Distance.py                      🔹 Python code of same ML Workflow
-├── Health_dataset.csv               🔹 Cleaned and customized dataset (from: kaggle)
-├── LICENSE                          🔹 MIT License
-└── README.md                        🔹 This file !!
-```
+- `data/raw/` stores the source dataset used by the notebook and script.
+- `notebooks/` contains the exploratory and modeling notebook.
+- `src/` contains the reusable Python workflow.
+- `images/` contains project figures used in the README.
+- `README.md` documents the project.
+- `requirements.txt` lists the Python dependencies.
+- `.gitignore` excludes local Python and notebook artifacts.
 
----
+## Workflow
 
-### 🔽 Model Performance Comparison
+1. Load the health dataset from `data/raw/Health_dataset.csv`.
+2. Clean missing values and derive `Distance_walked(km)` from daily steps.
+3. Parse blood pressure into numeric features and encode categorical columns.
+4. Split the data into train and test sets and scale features with `RobustScaler`.
+5. Train Linear Regression, polynomial SVR, and Random Forest models.
+6. Compare MAE, RMSE, and cross-validated R2, then visualize the results.
 
-![Model Metrics Comparison](model_metrics_comparison.png)
+## Results
 
----
+The original analysis showed Random Forest as the strongest model overall, with SVR close behind and Linear Regression trailing on error and fit quality.
 
-## 🚀 Future Scope
-This project may soon be integrated into a **web app or website**, where users can:
-- Enter their health stats
-- Get distance walked predictions
-- Visualize trends over time
+## Future Improvements
 
----
+- Test additional regression models while keeping the same feature pipeline.
+- Add reproducible experiment tracking and saved model artifacts.
+- Separate notebook exploration from a command-line training entry point.
 
-## 👤 Author
-Anuj Kulkarni - aka - steam-bell-92
+## Visualization
 
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+![Model Metrics Comparison](images/model_metrics_comparison.png)
