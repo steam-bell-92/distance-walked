@@ -1,4 +1,3 @@
-import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.linear_model import LinearRegression
@@ -10,7 +9,7 @@ from sklearn.svm import SVR
 import pandas as pd
 
 
-DATA_PATH = "data/raw/Health_dataset.csv"
+DATA_PATH = "data/Health_dataset.csv"
 
 class HealthActivityAnalyzer:
     def __init__(self):

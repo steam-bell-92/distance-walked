@@ -23,7 +23,7 @@ Source: Kaggle-derived health activity dataset provided in this repository. The 
 
 ## Project Structure
 
-- `data/raw/` stores the source dataset used by the notebook and script.
+- `data/` stores the source dataset used by the notebook and script.
 - `notebooks/` contains the exploratory and modeling notebook.
 - `src/` contains the reusable Python workflow.
 - `images/` contains project figures used in the README.
@@ -33,7 +33,7 @@ Source: Kaggle-derived health activity dataset provided in this repository. The 
 
 ## Workflow
 
-1. Load the health dataset from `data/raw/Health_dataset.csv`.
+1. Load the health dataset from `data/Health_dataset.csv`.
 2. Clean missing values and derive `Distance_walked(km)` from daily steps.
 3. Parse blood pressure into numeric features and encode categorical columns.
 4. Split the data into train and test sets and scale features with `RobustScaler`.
