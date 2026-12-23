@@ -9,7 +9,10 @@ from sklearn.svm import SVR
 import pandas as pd
 
 
-DATA_PATH = "data/Health_dataset.csv"
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DATA_PATH = PROJECT_ROOT / "data" / "Health_dataset.csv"
 
 class HealthActivityAnalyzer:
     def __init__(self):

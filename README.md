@@ -1,55 +1,51 @@
 # Distance Walked Prediction
 
-## Overview
-
-This project predicts daily distance walked in kilometers from health and lifestyle features such as step count, sleep duration, blood pressure, occupation, and BMI category.
-
 ## Problem Statement
 
-The goal is to estimate walking distance from health-related indicators and compare a small set of regression models on the same prepared feature set.
+Health and lifestyle indicators can be used to estimate daily walking distance, but the data require cleaning and regression comparison.
 
-## Dataset
+## Solution
 
-Source: Kaggle-derived health activity dataset provided in this repository. The original source was not documented in the project files.
+**Problem:** Multiple health features make walking-distance prediction difficult to compare across models.
 
-## Technologies Used
-
-- Python
-- pandas
-- numpy
-- seaborn
-- matplotlib
-- scikit-learn
+**Solution:** The project prepares the dataset and compares Linear Regression, polynomial SVR, and Random Forest regression models.
 
 ## Project Structure
 
-- `data/` stores the source dataset used by the notebook and script.
-- `notebooks/` contains the exploratory and modeling notebook.
-- `src/` contains the reusable Python workflow.
-- `images/` contains project figures used in the README.
-- `README.md` documents the project.
-- `requirements.txt` lists the Python dependencies.
-- `.gitignore` excludes local Python and notebook artifacts.
+```text
+distance-walked/
+├── code/
+│   ├── model.ipynb
+│   └── model.py
+├── data/
+│   ├── Health_dataset.csv
+│   └── images/
+│       └── model_metrics_comparison.png
+├── .gitignore
+├── LICENSE.md
+├── README.md
+└── requirements.txt
+```
 
-## Workflow
+## Tech Stack
 
-1. Load the health dataset from `data/Health_dataset.csv`.
-2. Clean missing values and derive `Distance_walked(km)` from daily steps.
-3. Parse blood pressure into numeric features and encode categorical columns.
-4. Split the data into train and test sets and scale features with `RobustScaler`.
-5. Train Linear Regression, polynomial SVR, and Random Forest models.
-6. Compare MAE, RMSE, and cross-validated R2, then visualize the results.
+- Python, pandas
+- scikit-learn
+- matplotlib, seaborn
 
-## Results
+## Usage
 
-The original analysis showed Random Forest as the strongest model overall, with SVR close behind and Linear Regression trailing on error and fit quality.
+```bash
+python -m pip install -r requirements.txt
+python code/model.py
+```
 
-## Future Improvements
+Open `code/model.ipynb` in Jupyter for the notebook version:
 
-- Test additional regression models while keeping the same feature pipeline.
-- Add reproducible experiment tracking and saved model artifacts.
-- Separate notebook exploration from a command-line training entry point.
+```bash
+jupyter notebook code/model.ipynb
+```
 
-## Visualization
+## License
 
-![Model Metrics Comparison](images/model_metrics_comparison.png)
+Licensed under the MIT License. See [LICENSE.md](LICENSE.md).
